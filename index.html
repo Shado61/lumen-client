@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumen Client</title>
+<meta name="description" content="Lumen Client: визуалы для Minecraft и свой лаунчер. Всегда последняя версия.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#0b0c10;color:#f2f2f5;font:16px/1.55 Inter,"Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+header{display:flex;align-items:center;gap:12px;font-weight:600;font-size:18px;margin-bottom:56px}
+header img{width:36px;height:36px;border-radius:9px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.02em;max-width:15ch;text-wrap:balance}
+.lead{color:#b4b5bf;margin:18px 0 28px;max-width:56ch;font-size:18px}
+.get{display:inline-block;background:#6d70f2;color:#fff;text-decoration:none;font-weight:600;padding:15px 28px;border-radius:12px}
+.get:hover{background:#7f82f7}.get:focus-visible,a:focus-visible{outline:3px solid #b9bbff;outline-offset:3px}
+.ver{color:#9a9ba6;font-size:14px;margin-top:12px}
+.shot{width:100%;height:auto;border-radius:16px;margin:48px 0 56px;border:1px solid #23242d;display:block}
+h2{font-size:24px;margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px}
+li{margin:0 0 8px 20px;color:#c9cad3}li::marker{color:#8588fa}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid #23242d;color:#9a9ba6;font-size:14px}
+a{color:#a9abff}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo.png" alt="">Lumen Client</header>
+<h1>Minecraft, который выглядит по-твоему</h1>
+<p class="lead">Лаунчер с визуалами: скины мечей, булав и брони, косметика, кастомное небо, погода и HUD.</p>
+<a class="get" href="https://github.com/Shado61/lumen-client/releases/latest/download/Lumen-Client.zip">Скачать для Windows</a>
+<p class="ver" id="ver">Ссылка всегда ведёт на последнюю версию</p>
+<img class="shot" src="menu.png" width="1920" height="1061" alt="Меню Lumen, раздел «Скины»: выбор вида меча">
+<div class="two">
+<section><h2>Установка</h2><ol><li>Скачай архив и распакуй его в любую папку.</li><li>Открой <b>Lumen Client.exe</b>.</li><li>Введи ник, выбери версию и нажми «Играть».</li><li>В игре меню открывает правый Shift.</li></ol></section>
+<section><h2>Версии</h2><ul><li>Minecraft 1.21.11, 1.20.4 и 26.3</li><li><a href="https://github.com/Shado61/lumen-client/releases">Все прошлые сборки</a></li><li>Pulse Visuals скачивается на <a href="https://pulsevisuals.pro/">их сайте</a></li></ul></section>
+</div>
+<footer>Lumen не связан с Mojang и Microsoft.</footer>
+</main>
+<script>
+fetch('version.json').then(r=>r.json()).then(v=>{document.getElementById('ver').textContent='Версия от '+v.version.split('-').reverse().join('.')+', '+Math.round(v.size/1048576)+' МБ'}).catch(()=>{});
+</script>
+</body>
+</html>
